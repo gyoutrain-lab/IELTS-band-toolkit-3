@@ -33,7 +33,7 @@
     <script>
         const library = {
             inversion: ["Rarely do people consider pollution's impact.", "Little did authorities know about the crisis.", "Not only is climate change a threat, but an opportunity.", "Never before has healthcare demand been this high.", "Under no circumstances should protocols be ignored.", "Hardly had the nurse arrived when the emergency started.", "Only by working together can we solve this.", "Seldom does the public realize the cost of care.", "In no way can we justify the funding gap.", "Not until recently did we prioritize hygiene."],
-            subjunctive: ["If the government had intervened, the crisis would have been avoided.", "If the system were efficient, patients would be safer.", "If the staff had been trained, mistakes would not occur.", "Were the rules more stringent, compliance would improve.", "If management had known, they would have acted.", "If the policy were implemented, efficiency would rise.", "Had the vaccine been available, lives would have been saved.", "If the environment were protected, the future would be bright.", "Were we to change our habits, the outcome would improve.", "If the clinical records had been updated, the error would not occur."],
+            subjunctive: ["If the government had intervened, the crisis would have been avoided.", "If the system were efficient, patients would be safer.", "If the staff had been trained, mistakes would not occur.", "Were the rules more stringent, compliance would improve.", "If management had known, they would have acted.", "If the policy were implemented, efficiency would rise.", "Had the vaccine been available, lives would have been saved.", "If the environment were protected, the future would be bright.", "Were we to change our habits, the outcome would improve.", "If clinical records had been updated, the error would not occur."],
             register: ["The patient felt bad and needed care.", "The company is good at making health products.", "The big plan will help fix the bad economy.", "The government made a law to stop smoking.", "Using computers makes work faster.", "The staff thought the new system was okay.", "It is important that patients are healthy.", "The city decided to spend money on roads.", "Learning English is helpful for jobs.", "The school wants to make its program better."],
             connectors: ["Renewable energy is clean; however, it is expensive.", "Errors occur; consequently, better training is needed.", "Technology is helpful; nevertheless, it has risks.", "Global warming is serious; therefore, we must act.", "Education is essential; furthermore, it is accessible.", "The project failed; nonetheless, we learned much.", "Healthcare is important; similarly, social care is vital.", "Traffic is bad; hence, we need public transport.", "The medicine works; although, it has side effects.", "Research is costly; in fact, it is necessary."]
         };
@@ -47,12 +47,12 @@
 
         function auditSubmission() {
             const input = document.getElementById('userInput').value.trim();
-            const feedback = feedback = document.getElementById('feedback');
+            const feedback = document.getElementById('feedback');
             
             if (input === "") { feedback.innerHTML = "<strong>Status:</strong> Non-Applicable."; return; }
 
-            // Band 9 Logic: Checks for syntactic structure AND academic vocabulary
-            const isBand9 = input.length > 50 && !input.includes('good') && !input.includes('bad') && !input.includes('people');
+            // Strict Logic: Band 9 requires academic length and absence of generic vocabulary
+            const isBand9 = input.length > 50 && !input.match(/good|bad|people/i);
             
             if (isBand9) {
                 feedback.innerHTML = `<strong>Audit Results:</strong><br>
